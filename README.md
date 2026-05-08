@@ -22,8 +22,10 @@ The DDSM dataset could be download [Here](https://github.com/sposso/CBIS-DDSM-DA
 2.change the dataset root path in ./lib/model/utils/config.py and some dataset dir path in ./lib/datasets/xxx.py,the default data path is ./data
 
 3 Train the model
+# Train CLINICDB To ETIS-LARIB on Baseline DAF
+CUDA_VISIBLE_DEVICES=GPU_ID python da_trainval_net_polyp.py --dataset CliDB2ETIS --net res101 --bs 1 --lr 1e-3 --lr_decay_step 6 --cuda
 
-# train CLINICDB To ETIS-LARIB
+# Train CLINICDB To ETIS-LARIB on Our DAF+OF
 CUDA_VISIBLE_DEVICES=GPU_ID python da_trainval_net_polyp_OF.py --dataset CliDB2ETIS --net res101 --bs 1 --lr 1e-3 --lr_decay_step 6 --cuda
 
 # Test model in target domain 
